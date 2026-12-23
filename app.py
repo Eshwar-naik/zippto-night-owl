@@ -8,9 +8,12 @@ st.write("Night 00:00 - 04:00 IST | Launch: 28 Sep 2026 | Free Delivery Experime
 
 @st.cache_data
 def load_data():
-    orders = pd.read_csv("orders.csv", low_memory=False)
+    p1 = pd.read_csv("orders_part1.csv", low_memory=False)
+    p2 = pd.read_csv("orders_part2.csv", low_memory=False)
+    orders = pd.concat([p1, p2], ignore_index=True)
     try:
-        exp = pd.read_csv("experiment_assignment.csv", low_memory=False)
+ 
+       exp = pd.read_csv("experiment_assignment.csv", low_memory=False)
     except: exp = pd.DataFrame()
     try:
         rider = pd.read_csv("cost_rider_by_hour.csv")
